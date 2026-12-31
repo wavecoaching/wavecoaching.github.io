@@ -4,6 +4,7 @@ import Logo from './Logo.astro';
 const quickLinks = [
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
+  { href: '#pricing', label: 'Pricing' },
   { href: '#media', label: 'Content' },
   { href: '#booking', label: 'Get in Touch' },
 ];
@@ -104,7 +105,7 @@ const quickLinks = [
 
     <!-- Bottom bar -->
     <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-blue-200">
-      <p>&copy; {new Date().getFullYear()} TriWave Coaching. All rights reserved.</p>
+      <p>&copy; {Math.max(2027, new Date().getFullYear())} TriWave Coaching. All rights reserved.</p>
       <p>Chelsea Seymour &mdash; Swim Analysis &amp; Coaching, Redcliffe, Brisbane</p>
     </div>
   </div>

@@ -15,6 +15,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem; /* keep section headings clear of the sticky header */
 }
 
 body {

@@ -10,6 +10,9 @@ const {
   title = 'TriWave Coaching | Swim Analysis & Coaching with Chelsea Seymour',
   description = 'Swim analysis and coaching with Chelsea Seymour — age-group triathlete and Ironman World Championship podium finisher, based in Redcliffe, Brisbane.',
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL('/chelseapic.jpeg', Astro.site);
 ---
 
 <!doctype html>
@@ -20,6 +23,16 @@ const {
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Social share preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TriWave Coaching" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -31,12 +44,6 @@ const {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Cal.com embed -->
-    <script is:inline>
-      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { (cal.ns[namespace] = api) && p(api, ar); } else { p(cal, ar); } return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-      Cal("init", {origin:"https://cal.com"});
-    </script>
   </head>
   <body class="min-h-screen bg-white">
     <slot />

@@ -5,8 +5,7 @@ interface Props {
   period?: string;
   description: string;
   features: string[];
-  stripeUrl?: string;
-  calLink?: string;
+  ctaUrl: string;
   highlighted?: boolean;
   badge?: string;
   ctaLabel?: string;
@@ -18,8 +17,7 @@ const {
   period = 'session',
   description,
   features,
-  stripeUrl,
-  calLink,
+  ctaUrl,
   highlighted = false,
   badge,
   ctaLabel = 'Buy Now',
@@ -65,30 +63,16 @@ const {
   </ul>
 
   <!-- CTA -->
-  {calLink ? (
-    <button
-      data-cal-link={calLink}
-      data-cal-config='{"layout":"month_view"}'
-      class={`mt-auto block w-full text-center font-bold px-6 py-3 rounded-xl text-sm transition-all duration-200 cursor-pointer ${
-        highlighted
-          ? 'bg-wave-pink hover:bg-wave-pink-dark text-white shadow-lg hover:shadow-xl'
-          : 'bg-wave-blue hover:bg-wave-blue-dark text-white'
-      }`}
-    >
-      {ctaLabel}
-    </button>
-  ) : (
-    <a
-      href={stripeUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class={`mt-auto block text-center font-bold px-6 py-3 rounded-xl text-sm transition-all duration-200 ${
-        highlighted
-          ? 'bg-wave-pink hover:bg-wave-pink-dark text-white shadow-lg hover:shadow-xl'
-          : 'bg-wave-blue hover:bg-wave-blue-dark text-white'
-      }`}
-    >
-      {ctaLabel}
-    </a>
-  )}
+  <a
+    href={ctaUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class={`mt-auto block text-center font-bold px-6 py-3 rounded-xl text-sm transition-all duration-200 ${
+      highlighted
+        ? 'bg-wave-pink hover:bg-wave-pink-dark text-white shadow-lg hover:shadow-xl'
+        : 'bg-wave-blue hover:bg-wave-blue-dark text-white'
+    }`}
+  >
+    {ctaLabel}
+  </a>
 </div>

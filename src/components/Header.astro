@@ -4,6 +4,7 @@ import Logo from './Logo.astro';
 const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
+  { href: '#pricing', label: 'Pricing' },
   { href: '#media', label: 'Content' },
 ];
 ---
@@ -35,8 +36,8 @@ const navLinks = [
         </a>
       </nav>
 
-      <!-- Mobile hamburger via <details>/<summary> — zero JS -->
-      <details class="md:hidden group">
+      <!-- Mobile hamburger via <details>/<summary> -->
+      <details id="mobile-menu" class="md:hidden group">
         <summary class="list-none cursor-pointer p-2 rounded-lg hover:bg-wave-blue-light transition-colors" aria-label="Toggle menu">
           <!-- Hamburger icon -->
           <svg class="w-6 h-6 text-wave-blue group-open:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,3 +71,11 @@ const navLinks = [
     </div>
   </div>
 </header>
+
+<script>
+  // Close the mobile menu after a link is tapped
+  const menu = document.querySelector<HTMLDetailsElement>('#mobile-menu');
+  menu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { menu.open = false; });
+  });
+</script>

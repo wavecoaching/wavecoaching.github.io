@@ -3,23 +3,8 @@ import PricingCard from './PricingCard.astro';
 
 const plans = [
   {
-    title: '1-on-1 Swim Lesson',
-    price: '$70',
-    period: 'session',
-    description: 'Private Swim coaching in Redcliffe Area pool or open water.',
-    features: [
-      '60-minute private session',
-      'Pool or open water venue',
-      'Personalised drill focus',
-      'Progress notes after each session',
-      'Instant feedback and technique adjustments during the session',
-    ],
-    calLink: 'chelsea-triwave/1-1-swim-lesson',
-    ctaLabel: 'Book Now',
-  },
-  {
     title: 'Swim Analysis (In-Person)',
-    price: '$100',
+    price: '$150',
     period: 'analysis',
     description: 'In-person video stroke analysis with video feedback and drill plan.',
     features: [
@@ -29,12 +14,12 @@ const plans = [
       'Conducted at Redcliffe Area pool or open water',
       'Instant feedback and technique adjustments during the session',
     ],
-    calLink: 'chelsea-triwave/swim-analysis',
-    ctaLabel: 'Book Now',
+    ctaUrl: 'https://ig.me/m/triwavecoaching',
+    ctaLabel: 'Message Me to Book',
   },
   {
     title: 'Remote Swim Analysis',
-    price: '$50',
+    price: '$75',
     period: 'analysis',
     description: 'Send your swim footage and receive a full stroke analysis remotely.',
     features: [
@@ -44,12 +29,12 @@ const plans = [
       'Drill plan tailored to your focus areas of improvement',
       'Email delivery within 72 hours',
     ],
-    stripeUrl: 'https://book.stripe.com/8x2aERb8N3jN88ebgH1B60b',
+    ctaUrl: 'https://book.stripe.com/8x2aERb8N3jN88ebgH1B60b',
     ctaLabel: 'Book Now',
   },
   {
     title: 'Online Triathlon Coaching',
-    price: '$30',
+    price: '$40',
     period: 'week',
     description: 'Full triathlon coaching for Ironman, Half-Ironman & Olympic distance.',
     features: [
@@ -59,7 +44,7 @@ const plans = [
       'Race-week strategy + support',
       '24/7 access to me for questions and feedback',
     ],
-    stripeUrl: 'https://buy.stripe.com/9B6bIV4Kp07B9cidoP1B606',
+    ctaUrl: 'https://buy.stripe.com/9B6bIV4Kp07B9cidoP1B606',
     ctaLabel: 'Start Now',
   },
 ];
@@ -77,7 +62,7 @@ const plans = [
     </div>
 
     <!-- Cards grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       {plans.map(plan => (
         <PricingCard {...plan} />
       ))}
@@ -85,7 +70,7 @@ const plans = [
 
     <!-- Note -->
     <p class="text-center text-xs text-wave-gray mt-8 opacity-70">
-      Secure payment powered by Stripe.
+      Secure online payment powered by Stripe.
     </p>
   </div>
 </section>
